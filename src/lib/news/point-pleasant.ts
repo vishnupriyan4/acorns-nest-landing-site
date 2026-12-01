@@ -1,16 +1,17 @@
 /**
  * Point Pleasant Founding Advisory Committee announcement.
  *
- * Copy is approved word for word (see spec/point-pleasant-announcement-cursor-spec.md, local only).
+ * Copy is approved word for word (spec v3, 1 December 2026; see spec/point-pleasant-announcement-cursor-spec.md, local only).
  * Do not reword. Strings carry no surrounding quote marks; the Testimonial
  * component adds typographic quotes.
  */
 
 /**
  * Go-live switch. While false the page is `noindex, nofollow` and stays out of
- * the sitemap. Flip to true only after the gates in the spec are met (Point
- * Pleasant approves wording and quotes, Vishnu approves the preview). The
- * llms.txt News line is added by hand in the same go-live commit.
+ * the sitemap. Flip to true only after the remaining gates in the spec are met
+ * (Point Pleasant's wording approval was received 1 December 2026; still needed:
+ * Vishnu approves the preview and the publish date is set). The llms.txt News
+ * block (spec section 10) is added by hand in the same go-live commit.
  */
 export const PP_ANNOUNCEMENT_LIVE = false;
 
@@ -25,21 +26,21 @@ export const PP_ORG = "Point Pleasant Child Care Centre";
 export const PP_META = {
   title: "Point Pleasant Child Care Centre Joins Acorns Nest | Halifax",
   description:
-    "Halifax's Point Pleasant Child Care Centre is the first member of the Acorns Nest Founding Advisory Committee, helping shape childcare software for directors.",
+    "Halifax's Point Pleasant Child Care Centre is the first member of Acorns Nest's Founding Advisory Committee, helping shape the app for directors and educators.",
   imageAlt:
     "Point Pleasant Child Care Centre and Acorns Nest: Point Pleasant Child Care Centre joins the Acorns Nest Founding Advisory Committee",
 } as const;
 
 export const PP_ARTICLE = {
   h1: "Point Pleasant Child Care Centre joins the Acorns Nest Founding Advisory Committee",
-  subhead: "A Halifax centre, helping shape the app built for directors like them.",
+  subhead: "A Halifax centre, helping shape the app built for directors and educators like them.",
   /** Rendered as: `${leadBefore}<time>${PP_PUBLISHED_LABEL}</time>${leadAfter}` */
   leadBefore: "Halifax, Nova Scotia, ",
   leadAfter:
-    ": Point Pleasant Child Care Centre has joined Acorns Nest, a Halifax-built childcare management app for daycare directors, as the first member of its Founding Advisory Committee.",
+    ": Point Pleasant Child Care Centre has joined Acorns Nest, a Halifax-built childcare management app for daycare directors and educators, as the first member of its Founding Advisory Committee.",
   intro: [
     "We're proud to share that Point Pleasant Child Care Centre has joined Acorns Nest as the first member of our Founding Advisory Committee, as our Founding Advisory Partner.",
-    "Point Pleasant has been using Acorns Nest in their rooms since August 2026. Since then, we've been refining the app with them, feature by feature, around the real demands of a licensed centre, including the records and licensing requirements every director has to meet. Having a licensed centre here at home choose to keep building with us is a milestone for our small team, and one we don't take lightly.",
+    "Point Pleasant Child Care Centre began using Acorns Nest in August 2026. Since then, the partnership has involved ongoing collaboration, with features being tested, refined and developed around the realities of operating a licensed child care centre. This includes the day-to-day demands of educators, the administrative responsibilities of directors, and the documentation, record-keeping and licensing requirements that are essential to running a high-quality program. By working alongside an established centre with decades of experience in early learning, Acorns Nest has been able to develop its platform with insight from the people who understand these demands firsthand.",
   ],
   committee: {
     title: "Introducing the Founding Advisory Committee",
@@ -51,10 +52,10 @@ export const PP_ARTICLE = {
   bothSides: {
     title: "Both sides of the day, covered",
     intro:
-      "Every childcare day has two sides: the director running the centre, and the parent waiting to hear how their child's day went. Acorns Nest is built to see both.",
+      "Every childcare day has two sides: the directors and educators running the centre, and the parent waiting to hear how their child's day went. Acorns Nest is built to see both.",
     cards: [
       {
-        lead: "The director's view, from our Founding Advisory Committee.",
+        lead: "The director and educator view, from our Founding Advisory Committee.",
         body: "Point Pleasant and future committee members bring the realities of running a licensed centre straight into how we build: the pressure, the pace, and what actually helps a team get through the day.",
       },
       {
@@ -63,14 +64,23 @@ export const PP_ARTICLE = {
       },
     ],
     outro:
-      "Bringing both together means families get the confidence they're looking for, and directors and staff aren't stretched thin to provide it. That's the balance Acorns Nest is built on.",
+      "Bringing both together means families get the confidence they're looking for, and directors and educators aren't stretched thin to provide it. That's the balance Acorns Nest is built on.",
+  },
+  keyFacts: {
+    title: "Key facts",
+    items: [
+      "Point Pleasant Child Care Centre is in Halifax, Nova Scotia",
+      "The centre was established in 1979",
+      "It began using Acorns Nest in August 2026",
+      "It is the first member of the Acorns Nest Founding Advisory Committee",
+    ],
   },
   why: {
     title: "Why it matters",
     intro:
       "A product built only by its makers can drift away from real life. The committee keeps us grounded. It helps us make sure that:",
     bullets: [
-      "what we build solves real problems that directors face, not imagined ones",
+      "what we build solves real problems that directors and educators face, not imagined ones",
       "the app supports educators instead of adding to their workload",
       "families stay informed without putting pressure on staff",
       "the product stays calm, practical and true to how licensed centres in Nova Scotia actually run",
@@ -80,11 +90,14 @@ export const PP_ARTICLE = {
   },
   whyPp: {
     title: "Why Point Pleasant",
-    body: "Point Pleasant has seen Acorns Nest up close, in real rooms on real days. They've been candid with us about what works and what doesn't, and they care deeply about the children, families and team in their centre. That combination of hands-on experience and honesty is exactly what a founding partner should bring. For a young company, there's no stronger vote of confidence than a centre choosing to keep building with us.",
+    body: [
+      "Established in 1979, Point Pleasant Child Care Centre has been a part of Halifax's early learning community for more than four decades. Throughout that time, the centre has remained committed to providing high-quality, engaging learning environments for children while continually evolving alongside the early learning sector. With a team that brings decades of combined experience, including many educators who have dedicated 10 to 30 years to the field, Point Pleasant has developed a depth of practical knowledge and expertise that extends well beyond its own classrooms. The centre has become a recognized example of quality in early learning in Nova Scotia, serving as a resource, mentor and source of inspiration for others in the sector.",
+      "Point Pleasant has seen Acorns Nest up close, in real rooms on real days. They've been candid about what works, what doesn't, and what educators and children genuinely need from the tools they use. Their commitment to children, families and their team, combined with decades of hands-on experience and a willingness to continually reflect, question and improve, made them an ideal founding partner. For Acorns Nest, having the opportunity to learn from a centre with this level of experience and commitment to quality has been invaluable. And for a young company, there is no stronger vote of confidence than a centre choosing to keep building alongside us.",
+    ],
   },
   everywhere: {
-    title: "What it means for directors everywhere",
-    body: "For every director who uses Acorns Nest, the committee is our promise of quality. The features you rely on are shaped by people who do the work you do and who hold us to a high standard. As we grow, that grounding stays with us, so the product stays practical, reliable and built to make your day lighter.",
+    title: "What it means for directors and educators everywhere",
+    body: "For educators and directors, our commitment to quality means creating tools that genuinely support the work happening every day in early learning environments. The features and resources within Acorns Nest are shaped by the voices, experiences and expertise of the people who know this work best: the educators, directors and teams who show up for children and families every day. Through collaboration we strive to ensure the product remains practical, purposeful and responsive to the realities of early learning. As Acorns Nest grows, this commitment to listening, learning and continually improving will remain at the heart of what we do, creating tools that support educators in their work and help make the day a little lighter for everyone.",
   },
   halifax: {
     title: "Made in Halifax, for Nova Scotia",
@@ -99,13 +112,13 @@ export const PP_ARTICLE = {
     title: "Become a pilot centre",
     body: [
       "We're welcoming a small number of licensed Nova Scotia centres to pilot Acorns Nest. Pilot centres work closely with our team, see what's coming before others do, and help shape the product from the ground up. Seats on our Founding Advisory Committee are offered to centres from our pilot group, so piloting is the first step toward a seat at the table.",
-      "If you're a director who wants a real voice in the tools your centre uses, we'd love to hear from you.",
+      "If you're a director or educator who wants a real voice in the tools your centre uses, we'd love to hear from you.",
     ],
     primaryCta: { label: "Express pilot interest", href: "/#walkthrough" },
     secondaryCta: { label: "Book a director walkthrough", href: "/book" },
   },
   closing: {
-    line: "Built for the director's day, with families kept close.",
+    line: "Built for directors and educators, with families kept close.",
     cta: { label: "See how Acorns Nest works", href: "/#product" },
   },
 } as const;
@@ -130,9 +143,13 @@ export const PP_FAQ = [
       "Point Pleasant Child Care Centre has joined Acorns Nest as the first member of our Founding Advisory Committee, as our Founding Advisory Partner.",
   },
   {
+    question: "How long has Point Pleasant been using Acorns Nest?",
+    answer: "Point Pleasant Child Care Centre began using Acorns Nest in August 2026.",
+  },
+  {
     question: "How can a centre join?",
     answer:
-      "We're welcoming a small number of licensed Nova Scotia centres to pilot Acorns Nest. Pilot centres work closely with our team, see what's coming before others do, and help shape the product from the ground up. Seats on our Founding Advisory Committee are offered to centres from our pilot group, so piloting is the first step toward a seat at the table. If you're a director who wants a real voice in the tools your centre uses, we'd love to hear from you.",
+      "We're welcoming a small number of licensed Nova Scotia centres to pilot Acorns Nest. Pilot centres work closely with our team, see what's coming before others do, and help shape the product from the ground up. Seats on our Founding Advisory Committee are offered to centres from our pilot group, so piloting is the first step toward a seat at the table. If you're a director or educator who wants a real voice in the tools your centre uses, we'd love to hear from you.",
   },
 ] as const;
 
