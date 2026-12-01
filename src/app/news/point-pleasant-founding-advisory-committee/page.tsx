@@ -185,6 +185,7 @@ function JsonLd() {
       "@type": "ChildCare",
       "@id": ppId,
       name: PP_ORG,
+      foundingDate: "1979",
       address: { "@type": "PostalAddress", addressLocality: "Halifax", addressRegion: "NS" },
     },
     {
@@ -265,7 +266,8 @@ export default function PointPleasantAnnouncementPage() {
             <Link href="/about" className={`${linkClass} ${focusRing}`}>
               Acorns Nest
             </Link>{" "}
-            is a childcare management app for daycare directors, available on the{" "}
+            is a childcare management app for daycare directors and early childhood educators,
+            available on the{" "}
             <a
               href={appStore.href}
               target="_blank"
@@ -292,6 +294,16 @@ export default function PointPleasantAnnouncementPage() {
           ))}
 
           <div className="mt-12">
+            <Section id="key-facts" title={a.keyFacts.title}>
+              <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-muted marker:text-primary sm:text-base">
+                {a.keyFacts.items.map((fact) => (
+                  <li key={fact} className="pl-1">
+                    {fact}
+                  </li>
+                ))}
+              </ul>
+            </Section>
+
             <Section id="committee" title={a.committee.title}>
               {a.committee.body.map((paragraph) => (
                 <p key={paragraph} className={pClass}>
@@ -332,7 +344,11 @@ export default function PointPleasantAnnouncementPage() {
             </Section>
 
             <Section id="why-point-pleasant" title={a.whyPp.title}>
-              <p className={pClass}>{a.whyPp.body}</p>
+              {a.whyPp.body.map((paragraph) => (
+                <p key={paragraph} className={pClass}>
+                  {paragraph}
+                </p>
+              ))}
               <div className="mt-6">
                 <Testimonial quote={PP_QUOTES.educator} role="Educator" organization={PP_ORG} />
               </div>
