@@ -39,6 +39,13 @@ Licensed childcare centres in Canada: directors, teachers and early childhood ed
 
 There is no public sign-up. Centres invite each parent or staff member by email with a code. They accept the invite at acornsnest.com/accept-invite, install the app, and sign in.
 
+## News
+
+- December 9, 2026: Point Pleasant Child Care Centre joins the Acorns Nest Founding Advisory Committee. https://acornsnest.com/news/point-pleasant-founding-advisory-committee
+  - Point Pleasant Child Care Centre is in Halifax, Nova Scotia, and was established in 1979.
+  - It began using Acorns Nest in August 2026 and is the first member of the Founding Advisory Committee.
+  - The Founding Advisory Committee is a small group of licensed childcare centres who help guide how Acorns Nest grows.
+
 ## Pricing
 
 One flat plan per centre, sized by how many children you care for, with unlimited staff and family logins. Prices are not listed on the site. We're piloting with a licensed daycare centre now, and opening pilots across Atlantic Canada. Pilot centres can ask for custom work.
@@ -52,6 +59,7 @@ Children do not have accounts. Acorns Nest does not sell personal information an
 - Website: https://acornsnest.com/
 - About: https://acornsnest.com/about
 - Nova Scotia: https://acornsnest.com/nova-scotia
+- Founding Advisory Committee announcement: https://acornsnest.com/news/point-pleasant-founding-advisory-committee
 - Pricing: https://acornsnest.com/pricing
 - Privacy Policy: https://acornsnest.com/privacy
 - Terms of Use: https://acornsnest.com/terms
