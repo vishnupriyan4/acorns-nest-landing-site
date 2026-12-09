@@ -225,10 +225,10 @@ export default function PointPleasantAnnouncementPage() {
   return (
     <main className="pt-14 sm:pt-[72px]">
       <JsonLd />
-      <article className="mx-auto max-w-3xl px-5 py-12 sm:px-8 sm:py-20">
+      <article className="mx-auto max-w-3xl px-5 py-12 sm:px-8 sm:py-20 lg:max-w-6xl">
         <header>
           <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-foreground sm:text-sm">
+            <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-foreground sm:flex-nowrap sm:text-sm">
               <li>
                 <Link href="/" className={`${linkClass} ${focusRing}`}>
                   Home
@@ -236,17 +236,20 @@ export default function PointPleasantAnnouncementPage() {
               </li>
               <li aria-hidden="true">/</li>
               <li>News</li>
-              <li aria-hidden="true">/</li>
-              <li aria-current="page" className="font-semibold text-ink">
+              {/* Phones: "Home / News" only, since the H1 below repeats the title. Wider: one truncated line. */}
+              <li aria-hidden="true" className="hidden sm:block">
+                /
+              </li>
+              <li aria-current="page" className="hidden min-w-0 truncate font-semibold text-ink sm:block">
                 {a.h1}
               </li>
             </ol>
           </nav>
 
-          <h1 className="mt-5 font-brand text-[32px] leading-[1.1] tracking-tight text-ink sm:text-5xl">
+          <h1 className="mt-5 text-pretty font-brand text-[28px] leading-[1.15] tracking-tight text-ink sm:text-4xl sm:leading-[1.1] lg:text-5xl">
             {a.h1}
           </h1>
-          <p className="mt-4 text-base font-semibold leading-7 text-ink sm:text-lg">
+          <p className="mt-4 max-w-3xl text-pretty text-base font-semibold leading-7 text-ink sm:text-lg">
             {a.subhead}
           </p>
           <p className="mt-2 text-sm text-foreground">
@@ -256,170 +259,173 @@ export default function PointPleasantAnnouncementPage() {
 
         <LogoCard />
 
-        <div className="mt-8 rounded-2xl border border-border bg-background p-6 shadow-sm sm:p-10">
-          <p className="text-sm leading-7 text-foreground sm:text-base">
-            {a.leadBefore}
-            <time dateTime={PP_PUBLISHED_ISO}>{PP_PUBLISHED_LABEL}</time>
-            {a.leadAfter}
-          </p>
-          <p className={pClass}>
-            <Link href="/about" className={`${linkClass} ${focusRing}`}>
-              Acorns Nest
-            </Link>{" "}
-            is a childcare management app for daycare directors and early childhood educators,
-            available on the{" "}
-            <a
-              href={appStore.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${linkClass} ${focusRing}`}
-            >
-              App Store
-            </a>{" "}
-            and{" "}
-            <a
-              href={googlePlay.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${linkClass} ${focusRing}`}
-            >
-              Google Play
-            </a>
-            .
-          </p>
-          {a.intro.map((paragraph) => (
-            <p key={paragraph} className={pClass}>
-              {paragraph}
+        {/* lg+: article and FAQ on the left, sticky pilot card on the right. DOM order is unchanged, so phones read as before. */}
+        <div className="mt-8 flex flex-col gap-10 lg:mt-12 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
+          <div className="rounded-2xl border border-border bg-background p-6 shadow-sm sm:p-10 lg:col-start-1 lg:row-start-1">
+            <p className="text-sm leading-7 text-foreground sm:text-base">
+              {a.leadBefore}
+              <time dateTime={PP_PUBLISHED_ISO}>{PP_PUBLISHED_LABEL}</time>
+              {a.leadAfter}
             </p>
-          ))}
-
-          <div className="mt-12">
-            <Section id="key-facts" title={a.keyFacts.title}>
-              <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-muted marker:text-primary sm:text-base">
-                {a.keyFacts.items.map((fact) => (
-                  <li key={fact} className="pl-1">
-                    {fact}
-                  </li>
-                ))}
-              </ul>
-            </Section>
-
-            <Section id="committee" title={a.committee.title}>
-              {a.committee.body.map((paragraph) => (
-                <p key={paragraph} className={pClass}>
-                  {paragraph}
-                </p>
-              ))}
-            </Section>
-
-            <Section id="both-sides" title={a.bothSides.title}>
-              <p className={pClass}>{a.bothSides.intro}</p>
-              <div className="mt-6 grid gap-4 md:grid-cols-2">
-                {a.bothSides.cards.map((card) => (
-                  <p
-                    key={card.lead}
-                    className="rounded-2xl border border-border bg-background p-5 text-sm leading-7 text-muted shadow-sm sm:text-base"
-                  >
-                    <strong className="font-semibold text-ink">{card.lead}</strong>{" "}
-                    {card.body}
-                  </p>
-                ))}
-              </div>
-              <p className={`${pClass} mt-6`}>{a.bothSides.outro}</p>
-            </Section>
-
-            <Section id="why-it-matters" title={a.why.title}>
-              <p className={pClass}>{a.why.intro}</p>
-              <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-muted marker:text-primary sm:text-base">
-                {a.why.bullets.map((bullet) => (
-                  <li key={bullet} className="pl-1">
-                    {bullet}
-                  </li>
-                ))}
-              </ul>
-              <p className={pClass}>{a.why.outro}</p>
-              <div className="mt-6">
-                <Testimonial quote={PP_QUOTES.director} role="Director" organization={PP_ORG} />
-              </div>
-            </Section>
-
-            <Section id="why-point-pleasant" title={a.whyPp.title}>
-              {a.whyPp.body.map((paragraph) => (
-                <p key={paragraph} className={pClass}>
-                  {paragraph}
-                </p>
-              ))}
-              <div className="mt-6">
-                <Testimonial quote={PP_QUOTES.educator} role="Educator" organization={PP_ORG} />
-              </div>
-            </Section>
-
-            <Section id="directors-everywhere" title={a.everywhere.title}>
-              <p className={pClass}>{a.everywhere.body}</p>
-            </Section>
-
-            <Section id="made-in-halifax" title={a.halifax.title}>
-              <p className={pClass}>
-                {a.halifax.before}
-                <Link href={a.halifax.linkHref} className={`${linkClass} ${focusRing}`}>
-                  {a.halifax.linkText}
-                </Link>
-                {a.halifax.after}
-              </p>
-            </Section>
-          </div>
-        </div>
-
-        <Reveal>
-          <section
-            aria-labelledby="become-a-pilot-centre"
-            className="mt-10 rounded-2xl bg-primary-muted p-6 sm:p-10"
-          >
-            <h2 id="become-a-pilot-centre" className={h2Class}>
-              {a.pilot.title}
-            </h2>
-            {a.pilot.body.map((paragraph) => (
-              <p key={paragraph} className="mt-4 text-sm leading-7 text-ink sm:text-base">
+            <p className={pClass}>
+              <Link href="/about" className={`${linkClass} ${focusRing}`}>
+                Acorns Nest
+              </Link>{" "}
+              is a childcare management app for daycare directors and early childhood educators,
+              available on the{" "}
+              <a
+                href={appStore.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${linkClass} ${focusRing}`}
+              >
+                App Store
+              </a>{" "}
+              and{" "}
+              <a
+                href={googlePlay.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${linkClass} ${focusRing}`}
+              >
+                Google Play
+              </a>
+              .
+            </p>
+            {a.intro.map((paragraph) => (
+              <p key={paragraph} className={pClass}>
                 {paragraph}
               </p>
             ))}
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href={a.pilot.primaryCta.href}
-                scroll={false}
-                className={`inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-md transition hover:bg-primary-hover sm:w-auto ${focusRing}`}
-              >
-                {a.pilot.primaryCta.label}
-                <ArrowRight className="size-4" aria-hidden="true" />
-              </Link>
-              <Link
-                href={a.pilot.secondaryCta.href}
-                className={`inline-flex w-full items-center justify-center gap-2 rounded-lg border border-primary bg-background px-5 py-3 text-sm font-semibold text-primary transition hover:bg-primary-muted sm:w-auto ${focusRing}`}
-              >
-                {a.pilot.secondaryCta.label}
-              </Link>
-            </div>
-          </section>
-        </Reveal>
 
-        <Reveal>
-          <section
-            aria-labelledby="faq"
-            className="mt-10 rounded-2xl border border-border bg-background p-6 shadow-sm sm:p-10"
-          >
-            <h2 id="faq" className={h2Class}>
-              Frequently asked questions
-            </h2>
-            <div className="mt-4 divide-y divide-border">
-              {PP_FAQ.map((item) => (
-                <div key={item.question} className="py-5 last:pb-0">
-                  <h3 className="text-base font-semibold text-ink">{item.question}</h3>
-                  <p className="mt-2 text-sm leading-7 text-muted sm:text-base">{item.answer}</p>
+            <div className="mt-12">
+              <Section id="key-facts" title={a.keyFacts.title}>
+                <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-muted marker:text-primary sm:text-base">
+                  {a.keyFacts.items.map((fact) => (
+                    <li key={fact} className="pl-1">
+                      {fact}
+                    </li>
+                  ))}
+                </ul>
+              </Section>
+
+              <Section id="committee" title={a.committee.title}>
+                {a.committee.body.map((paragraph) => (
+                  <p key={paragraph} className={pClass}>
+                    {paragraph}
+                  </p>
+                ))}
+              </Section>
+
+              <Section id="both-sides" title={a.bothSides.title}>
+                <p className={pClass}>{a.bothSides.intro}</p>
+                <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                  {a.bothSides.cards.map((card) => (
+                    <p
+                      key={card.lead}
+                      className="rounded-2xl border border-border bg-background p-5 text-sm leading-7 text-muted shadow-sm sm:text-base"
+                    >
+                      <strong className="font-semibold text-ink">{card.lead}</strong>{" "}
+                      {card.body}
+                    </p>
+                  ))}
                 </div>
-              ))}
+                <p className={`${pClass} mt-6`}>{a.bothSides.outro}</p>
+              </Section>
+
+              <Section id="why-it-matters" title={a.why.title}>
+                <p className={pClass}>{a.why.intro}</p>
+                <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-muted marker:text-primary sm:text-base">
+                  {a.why.bullets.map((bullet) => (
+                    <li key={bullet} className="pl-1">
+                      {bullet}
+                    </li>
+                  ))}
+                </ul>
+                <p className={pClass}>{a.why.outro}</p>
+                <div className="mt-6">
+                  <Testimonial quote={PP_QUOTES.director} role="Director" organization={PP_ORG} />
+                </div>
+              </Section>
+
+              <Section id="why-point-pleasant" title={a.whyPp.title}>
+                {a.whyPp.body.map((paragraph) => (
+                  <p key={paragraph} className={pClass}>
+                    {paragraph}
+                  </p>
+                ))}
+                <div className="mt-6">
+                  <Testimonial quote={PP_QUOTES.educator} role="Educator" organization={PP_ORG} />
+                </div>
+              </Section>
+
+              <Section id="directors-everywhere" title={a.everywhere.title}>
+                <p className={pClass}>{a.everywhere.body}</p>
+              </Section>
+
+              <Section id="made-in-halifax" title={a.halifax.title}>
+                <p className={pClass}>
+                  {a.halifax.before}
+                  <Link href={a.halifax.linkHref} className={`${linkClass} ${focusRing}`}>
+                    {a.halifax.linkText}
+                  </Link>
+                  {a.halifax.after}
+                </p>
+              </Section>
             </div>
-          </section>
-        </Reveal>
+          </div>
+
+          <Reveal className="lg:sticky lg:top-24 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <section
+              aria-labelledby="become-a-pilot-centre"
+              className="rounded-2xl bg-primary-muted p-6 sm:p-10 lg:p-7"
+            >
+              <h2 id="become-a-pilot-centre" className={h2Class}>
+                {a.pilot.title}
+              </h2>
+              {a.pilot.body.map((paragraph) => (
+                <p key={paragraph} className="mt-4 text-sm leading-7 text-ink sm:text-base">
+                  {paragraph}
+                </p>
+              ))}
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row lg:flex-col">
+                <Link
+                  href={a.pilot.primaryCta.href}
+                  scroll={false}
+                  className={`inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground shadow-md transition hover:bg-primary-hover sm:w-auto lg:w-full ${focusRing}`}
+                >
+                  {a.pilot.primaryCta.label}
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </Link>
+                <Link
+                  href={a.pilot.secondaryCta.href}
+                  className={`inline-flex w-full items-center justify-center gap-2 rounded-lg border border-primary bg-background px-5 py-3 text-sm font-semibold text-primary transition hover:bg-primary-muted sm:w-auto lg:w-full ${focusRing}`}
+                >
+                  {a.pilot.secondaryCta.label}
+                </Link>
+              </div>
+            </section>
+          </Reveal>
+
+          <Reveal className="lg:col-start-1 lg:row-start-2">
+            <section
+              aria-labelledby="faq"
+              className="rounded-2xl border border-border bg-background p-6 shadow-sm sm:p-10"
+            >
+              <h2 id="faq" className={h2Class}>
+                Frequently asked questions
+              </h2>
+              <div className="mt-4 divide-y divide-border">
+                {PP_FAQ.map((item) => (
+                  <div key={item.question} className="py-5 last:pb-0">
+                    <h3 className="text-base font-semibold text-ink">{item.question}</h3>
+                    <p className="mt-2 text-sm leading-7 text-muted sm:text-base">{item.answer}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </Reveal>
+        </div>
 
         <hr className="mt-12 border-border" />
         <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
