@@ -8,16 +8,14 @@
 
 /**
  * Go-live switch. While false the page is `noindex, nofollow` and stays out of
- * the sitemap. Flip to true only after the remaining gates in the spec are met
- * (Point Pleasant's wording approval was received 1 December 2026; still needed:
- * Vishnu approves the preview and the publish date is set). The llms.txt News
- * block (spec section 10) is added by hand in the same go-live commit.
+ * the sitemap. Went live 9 December 2026 (Point Pleasant's wording approval
+ * received 1 December 2026). The llms.txt News block was added in the same commit.
  */
-export const PP_ANNOUNCEMENT_LIVE = false;
+export const PP_ANNOUNCEMENT_LIVE = true;
 
 /** Single source for every date on the page, in America/Halifax (AST, UTC-4). */
-export const PP_PUBLISHED_ISO = "2026-11-30T09:00:00-04:00";
-export const PP_PUBLISHED_LABEL = "November 30, 2026";
+export const PP_PUBLISHED_ISO = "2026-12-09T14:30:00-04:00";
+export const PP_PUBLISHED_LABEL = "December 9, 2026";
 
 export const PP_PATH = "/news/point-pleasant-founding-advisory-committee";
 

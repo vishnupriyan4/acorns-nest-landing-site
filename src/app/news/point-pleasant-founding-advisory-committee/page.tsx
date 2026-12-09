@@ -191,10 +191,10 @@ function JsonLd() {
     {
       "@type": "BreadcrumbList",
       "@id": `${pageUrl}#breadcrumb`,
+      // No "News" crumb: there is no /news page, and Google rejects a crumb without an item URL.
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
-        { "@type": "ListItem", position: 2, name: "News" },
-        { "@type": "ListItem", position: 3, name: PP_ARTICLE.h1, item: pageUrl },
+        { "@type": "ListItem", position: 2, name: PP_ARTICLE.h1, item: pageUrl },
       ],
     },
     {
